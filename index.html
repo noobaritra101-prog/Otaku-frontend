@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://otaku-production-b77d94bc.up.railway.app" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
+<link rel="preload" as="image" href="https://i.ibb.co/BKZsr4kn/file-00000000afa88207b6276150e31934cb.png" fetchpriority="high">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
 <style>
@@ -669,6 +670,11 @@ input[type=range]::-webkit-slider-thumb,input[type=range]::-moz-range-thumb{back
 @keyframes ringRotate{to{transform:rotate(270deg)}}
 @keyframes wordReveal{from{opacity:0;transform:translateY(14px);filter:blur(5px);letter-spacing:.2em}to{opacity:1;transform:none;filter:none;letter-spacing:.055em}}
 @media(prefers-reduced-motion:reduce){#intro::before,#intro::after,.ibox,.pic,.pic::before,.pic::after,.pic img,.pic svg.ring,.iword,.ibar i{animation:none!important}#intro{transition:none}}
+
+/* loading screen wallpaper: image under a soft dark scrim so the logo, title and bar stay readable; falls back to the dark gradient if it fails to load */
+#intro{background-color:#050612;background-image:linear-gradient(180deg,rgba(5,6,18,.28) 0%,rgba(5,6,18,.12) 40%,rgba(5,6,18,.62) 100%),url("https://i.ibb.co/BKZsr4kn/file-00000000afa88207b6276150e31934cb.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+#intro::before{opacity:.55}
+#intro::after{opacity:.3}
 
 
 

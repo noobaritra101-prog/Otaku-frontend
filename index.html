@@ -1347,6 +1347,39 @@ nav.dock::before{background:linear-gradient(180deg,rgba(22,40,66,.97),rgba(10,20
 @keyframes xmChaseLite{0%{opacity:.3}4%{opacity:1}11%{opacity:1}22%{opacity:.45}100%{opacity:.3}}
 #vbg{filter:blur(22px) brightness(.3) saturate(1.2)!important}
 .pager{will-change:scroll-position}
+/* ═══ TAB SMOOTHNESS ═══ */
+nav.dock .dind{transition:none!important;will-change:transform}
+.page{-webkit-overflow-scrolling:touch}
+html.navving #xmasLights *,html.navving #xmSleigh,html.navving #xmStar,html.navving .brand *,html.navving .card::after,html.navving .card .art::before{animation-play-state:paused!important;transition:none!important}
+html.navving .page{pointer-events:none}
+html.navving .card{box-shadow:none!important}
+.pager{overscroll-behavior-x:contain;-webkit-tap-highlight-color:transparent}
+nav.dock button,nav.dock button .g3{transition:color .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease!important}
+/* ═══ GUIDE SMOOTHNESS: transform/opacity-only effects, no blur or repaint-heavy loops ═══ */
+.rv{filter:none!important;transform:translate3d(0,18px,0);transition:opacity .45s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .45s cubic-bezier(.2,.8,.2,1) var(--d,0s)!important;will-change:opacity,transform}
+.rv.on{transform:none;will-change:auto}
+.crow{transition:opacity .45s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .45s cubic-bezier(.2,.8,.2,1) var(--d,0s),background .2s!important}
+.gaura i{filter:none!important;animation:none!important;width:300px;height:300px;background-color:transparent!important;opacity:.22;
+  background-image:radial-gradient(circle,currentColor 0,transparent 68%)}
+.gaura i:nth-child(1){color:#6aa3e8}.gaura i:nth-child(2){color:#b494f0}.gaura i:nth-child(3){color:#d9688f}
+.gtitle{animation:none!important;background-position:50% 0}
+.gpills span{animation:none!important}
+.steps .tx::after,.rgrid .rcell::after,.rgrid .rcell .em{animation:none!important}
+.steps .tx::after,.rgrid .rcell::after{display:none}
+.steps .ico::after{animation-duration:3.6s}
+.gkanji{animation:none!important}
+.ghero::before{will-change:transform}
+.mtrack{will-change:transform}
+#p3{-webkit-overflow-scrolling:touch}
+/* guide effects only run once the page is settled */
+html.navving #p3 *,html.navving #p3 *::before,html.navving #p3 *::after{animation-play-state:paused!important}
+/* ═══ CARD CAPTION FIX: block caption (was an inline span splitting into odd fragments) + working gradient text ═══ */
+.card .cap{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;border-radius:0 0 16px 16px;overflow:hidden}
+:root[data-view="full"] .card .cap{position:relative!important}
+.card .cap::before{left:18%!important;right:18%!important}
+.card .cap b{display:block;background:none!important;color:#ffefc4!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.card::after{left:0!important;right:0!important;bottom:0!important;border-radius:0 0 16px 16px}
+.card .cap span{display:block}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#bfe4ff"/><stop offset="1" stop-color="#6fb4f0"/></linearGradient></defs></svg>
@@ -2284,24 +2317,27 @@ function setTab(i,fromScroll){
   tabs.forEach(function(b,j){b.setAttribute("aria-selected",String(j===i))});
   if(i===1&&!shop.loaded)loadShop(); if(i===1&&shop.loaded&&Date.now()-shop.at>60000)loadShop();
   if(i===2){scrWarm();if(GT===1)loadScrState();else if(GT===0)loadMinesState()}
-  if(i===3){$("#p3").classList.add("live");guideReveal()}
+  if(i===3){clearTimeout(window.__gT);window.__gT=setTimeout(function(){$("#p3").classList.add("live");guideReveal()},navLock?380:0)}
 }
-var navLock=0,navT=0,lastPW=pager.clientWidth;
-function endNav(){navLock=0;pager.style.scrollSnapType=""}
+var navLock=0,navT=0,lastPW=pager.clientWidth,dockEl=$("#dock"),appEl=$("#app");
+function endNav(){navLock=0;clearTimeout(navT);pager.style.scrollSnapType="";document.documentElement.classList.remove("navving")}
 function goTab(i){
   i=Math.max(0,Math.min(tabs.length-1,i));
-  if(i===curTab&&Math.abs(pager.scrollLeft-i*pager.clientWidth)<2)return;
-  navLock=1; pager.style.scrollSnapType="none";   /* snap-stop would halt a smooth scroll on the in-between page */
-  clearTimeout(navT); navT=setTimeout(endNav,900);
-  setTab(i);                                       /* select target now so in-between pages never load */
-  pager.scrollTo({left:i*pager.clientWidth,behavior:"smooth"});
+  var w=pager.clientWidth,to=i*w;
+  if(i===curTab&&Math.abs(pager.scrollLeft-to)<2)return;
+  navLock=1; pager.style.scrollSnapType="none"; document.documentElement.classList.add("navving");
+  clearTimeout(navT); navT=setTimeout(endNav,700);
+  setTab(i);
+  pager.scrollTo({left:to,behavior:"smooth"});   /* native compositor-driven scroll */
 }
+pager.addEventListener("touchstart",function(){if(navLock)endNav()},{passive:true});
 pager.addEventListener("scroll",function(){
-  wpSet(pager.scrollLeft/Math.max(1,pager.clientWidth));
-  $("#dock").style.setProperty("--p",Math.max(0,Math.min(3,pager.scrollLeft/Math.max(1,pager.clientWidth))).toFixed(3));
-  if(navLock){clearTimeout(navT);navT=setTimeout(endNav,140);return}
-  var i=Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth));if(i!==curTab)setTab(i,true)
+  var w=Math.max(1,pager.clientWidth),x=pager.scrollLeft/w;
+  dockEl.style.setProperty("--p",(x<0?0:x>3?3:x).toFixed(3));
+  if(navLock){clearTimeout(navT);navT=setTimeout(endNav,120);return}
+  var i=Math.round(x);if(i!==curTab)setTab(i,true)
 },{passive:true});
+var wpT=0;pager.addEventListener("scroll",function(){if(wpT)return;wpT=requestAnimationFrame(function(){wpT=0;wpSet(pager.scrollLeft/Math.max(1,pager.clientWidth))})},{passive:true});
 tabs.forEach(function(b){b.addEventListener("click",function(){goTab(Number(b.getAttribute("data-i")));haptic("light")})});
 window.addEventListener("resize",function(){var w=pager.clientWidth;if(!w||w===lastPW)return;lastPW=w;
   pager.style.scrollSnapType="none";pager.scrollLeft=curTab*w;requestAnimationFrame(function(){pager.style.scrollSnapType=""})});

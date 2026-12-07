@@ -1299,29 +1299,16 @@ nav.dock::before{background:linear-gradient(180deg,rgba(214,236,255,.22),rgba(11
   box-shadow:0 18px 40px -10px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12)!important}
 nav.dock button{color:rgba(225,240,255,.66)!important}
 
-/* ── snow-covered cards with frosted borders ── */
-.card{border-radius:18px!important;
-  background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(190,224,255,.34) 32%,rgba(255,255,255,.6) 52%,rgba(160,206,250,.34) 78%,rgba(255,255,255,.78))!important;
-  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 16px 32px -12px rgba(0,0,0,.8),0 0 26px -10px var(--rc),inset 0 0 14px rgba(255,255,255,.55)!important}
-.card .art{margin:3px 3px 0!important;border-radius:15px 15px 0 0!important}
-.card .art::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 24px rgba(205,232,255,.3),inset 0 -30px 28px -22px rgba(0,0,0,.5)!important}
-:root[data-view] .card .cap,.card .cap{margin:0 3px 3px!important;border-radius:0 0 15px 15px!important;
-  background:linear-gradient(180deg,rgba(14,28,50,.62),rgba(6,13,26,.92))!important;border-top:1px solid rgba(255,255,255,.12)}
-.card::after{left:3px!important;right:3px!important;bottom:3px!important;border-radius:0 0 14px 14px!important}
-/* the snow on top */
-.card::before{display:block!important;content:"";position:absolute;left:0;right:0;top:0;bottom:auto;height:24px;z-index:8;pointer-events:none;transform:none!important;transition:none;border-radius:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24' viewBox='0 0 64 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23dcefff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H64V13Q61 21 55 14Q52 11 49 15Q45 23 40 15Q37 11 33 14Q29 22 24 14Q20 10 16 15Q12 22 7 14Q3 10 0 14Z' fill='%23a9cdee'/%3E%3Cpath d='M0 0H64V10Q61 17 55 11Q52 8 49 12Q45 19 40 12Q37 8 33 11Q29 18 24 11Q20 7 16 12Q12 18 7 11Q3 7 0 11Z' fill='url(%23s)'/%3E%3C/svg%3E") repeat-x left top/64px 24px;
-  filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.card .badge,.card .qty{top:19px!important}
-.card:hover::before{transform:none!important}
-/* snowdrifts piled in the lower corners */
-.card .cap::after{content:""!important;position:absolute;left:auto!important;right:-3px!important;top:auto!important;bottom:-3px!important;width:34px;height:14px;transform:none!important;font-size:0!important;border-radius:70% 0 0 0;
-  background:radial-gradient(90% 120% at 100% 100%,#fff 0 55%,rgba(255,255,255,0) 72%);filter:drop-shadow(0 -1px 2px rgba(150,205,255,.5));text-shadow:none!important}
-
-.gcard{background:linear-gradient(140deg,rgba(255,255,255,.8),rgba(180,220,255,.3) 50%,rgba(255,255,255,.7))!important;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 22px 44px -16px rgba(0,0,0,.85)!important}
-.gcard .gc::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;z-index:3;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24' viewBox='0 0 64 24'%3E%3Cpath d='M0 0H64V10Q61 17 55 11Q52 8 49 12Q45 19 40 12Q37 8 33 11Q29 18 24 11Q20 7 16 12Q12 18 7 11Q3 7 0 11Z' fill='%23f2f9ff'/%3E%3C/svg%3E") repeat-x left top/64px 24px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.vcard{border-color:rgba(235,247,255,.6)!important;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 46px -14px var(--rc),0 0 0 1px rgba(255,255,255,.3),inset 0 0 18px rgba(255,255,255,.25)!important}
+/* ── cards: clean, no snow caps / drifts, cheap shadows ── */
+.card{border-radius:16px!important;background:linear-gradient(165deg,#1a3558,#0a1527 70%)!important;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.7),inset 0 0 0 1px color-mix(in srgb,var(--rc) 32%,transparent)!important}
+.card::before{content:none!important;display:none!important}
+.card .cap::after{content:none!important;display:none!important}
+.card .badge,.card .qty{top:6px!important}
+.card .art{margin:0!important;border-radius:0!important}
+.card .art::before{animation:none!important}
+.gcard .gc::before{content:none!important;display:none!important}
+.vcard{box-shadow:none!important;border:0!important}
 
 /* ── frozen loader: ice crystal growing arm by arm ── */
 .iceload{display:grid;justify-items:center;gap:12px}
@@ -1346,6 +1333,20 @@ nav.dock button{color:rgba(225,240,255,.66)!important}
 .ibar{display:none!important}
 #intro .iceload{margin-top:-6px}
 @media(prefers-reduced-motion:reduce){.iceload svg,.iceload .orb,.icel{animation:none}.iceload .arm{animation:none;opacity:1;stroke-dashoffset:0}.iceload .tip{animation:none;opacity:1}.iceload .core{animation:none}}
+/* ═══ PERF PASS: lighter effects so scrolling, tabs and the viewer stay smooth ═══ */
+.top,nav.dock::before,.bal,.menubtn,#xmMusic,.chip,.badge{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top{background:linear-gradient(180deg,rgba(20,38,64,.97),rgba(10,20,36,.95))!important}
+.top::before{display:none!important}
+.top::after{filter:none!important}
+nav.dock::before{background:linear-gradient(180deg,rgba(22,40,66,.97),rgba(10,20,36,.98))!important}
+.bal,.menubtn,#xmMusic{background:rgba(255,255,255,.08)!important}
+#xmAurora,#xmSpark{display:none!important}
+.brand .name,.btn.pri{animation:none!important}
+#xmSleigh svg{filter:none!important}
+#xmasLights svg g.b{animation-name:xmChaseLite!important;transform:none!important}
+@keyframes xmChaseLite{0%{opacity:.3}4%{opacity:1}11%{opacity:1}22%{opacity:.45}100%{opacity:.3}}
+#vbg{filter:blur(22px) brightness(.3) saturate(1.2)!important}
+.pager{will-change:scroll-position}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#bfe4ff"/><stop offset="1" stop-color="#6fb4f0"/></linearGradient></defs></svg>
@@ -1575,10 +1576,12 @@ function nxFit(el){return;
   box.style.width=Math.max(w,240)+"px";
 }
 window.nxFit=nxFit;
+function nxImgErr(el){if(!el.getAttribute("data-r")){el.setAttribute("data-r","1");var u=el.src.split("?")[0];setTimeout(function(){el.src=u+"?r="+Date.now()},900)}else el.remove()}
+window.nxImgErr=nxImgErr;
 function artHtml(c,big){
   var m="";
-  if(c.m==="p")m='<img alt="" decoding="async" '+(big?'fetchpriority="high" onload="nxFit(this)" ':'loading="lazy" ')+'src="'+imgUrl(c.id)+'" onerror="this.remove()">';
-  else if(big)m='<video muted loop playsinline autoplay onloadedmetadata="nxFit(this)" src="'+imgUrl(c.id)+'" onerror="this.remove()"></video>';
+  if(c.m==="p")m='<img alt="" decoding="async" '+(big?'fetchpriority="high" onload="nxFit(this)" ':'loading="lazy" ')+'src="'+imgUrl(c.id)+'" onerror="nxImgErr(this)">';
+  else if(big)m='<video muted loop playsinline autoplay onloadedmetadata="nxFit(this)" src="'+imgUrl(c.id)+'" onerror="nxImgErr(this)"></video>';
   return '<div class="art" style="--h:'+hue(c.id)+(big||c.m!=="p"?"":";--u:url('"+imgUrl(c.id)+"')")+'"><span class="glyph">'+GLYPHS[c.id%GLYPHS.length]+'</span>'+m+'</div>';
 }
 function cardHtml(c,i){
@@ -2283,9 +2286,25 @@ function setTab(i,fromScroll){
   if(i===2){scrWarm();if(GT===1)loadScrState();else if(GT===0)loadMinesState()}
   if(i===3){$("#p3").classList.add("live");guideReveal()}
 }
-pager.addEventListener("scroll",function(){wpSet(pager.scrollLeft/Math.max(1,pager.clientWidth));$("#dock").style.setProperty("--p",Math.max(0,Math.min(3,pager.scrollLeft/Math.max(1,pager.clientWidth))).toFixed(3));var i=Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth));if(i!==curTab)setTab(i,true)},{passive:true});
-tabs.forEach(function(b){b.addEventListener("click",function(){var i=Number(b.getAttribute("data-i"));pager.scrollTo({left:i*pager.clientWidth,behavior:"smooth"});haptic("light")})});
-window.addEventListener("resize",function(){pager.scrollLeft=curTab*pager.clientWidth});
+var navLock=0,navT=0,lastPW=pager.clientWidth;
+function endNav(){navLock=0;pager.style.scrollSnapType=""}
+function goTab(i){
+  i=Math.max(0,Math.min(tabs.length-1,i));
+  if(i===curTab&&Math.abs(pager.scrollLeft-i*pager.clientWidth)<2)return;
+  navLock=1; pager.style.scrollSnapType="none";   /* snap-stop would halt a smooth scroll on the in-between page */
+  clearTimeout(navT); navT=setTimeout(endNav,900);
+  setTab(i);                                       /* select target now so in-between pages never load */
+  pager.scrollTo({left:i*pager.clientWidth,behavior:"smooth"});
+}
+pager.addEventListener("scroll",function(){
+  wpSet(pager.scrollLeft/Math.max(1,pager.clientWidth));
+  $("#dock").style.setProperty("--p",Math.max(0,Math.min(3,pager.scrollLeft/Math.max(1,pager.clientWidth))).toFixed(3));
+  if(navLock){clearTimeout(navT);navT=setTimeout(endNav,140);return}
+  var i=Math.round(pager.scrollLeft/Math.max(1,pager.clientWidth));if(i!==curTab)setTab(i,true)
+},{passive:true});
+tabs.forEach(function(b){b.addEventListener("click",function(){goTab(Number(b.getAttribute("data-i")));haptic("light")})});
+window.addEventListener("resize",function(){var w=pager.clientWidth;if(!w||w===lastPW)return;lastPW=w;
+  pager.style.scrollSnapType="none";pager.scrollLeft=curTab*w;requestAnimationFrame(function(){pager.style.scrollSnapType=""})});
 
 /* ───── menu: page switch + display settings (saved on this device) ───── */
 function menuHtml(){
@@ -2296,7 +2315,7 @@ function menuHtml(){
 }
 function menuClick(e){
   var g=e.target.closest("[data-go]"); if(!g)return;
-  var i=Number(g.getAttribute("data-go")); closeSheet(); pager.scrollTo({left:i*pager.clientWidth,behavior:"smooth"}); haptic("light");
+  var i=Number(g.getAttribute("data-go")); closeSheet(); goTab(i); haptic("light");
 }
 
 /* ───── wiring ───── */
@@ -2465,7 +2484,7 @@ var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeou
 try{
   var cv=document.createElement("canvas");cv.id="xmasSnow";cv.setAttribute("aria-hidden","true");
   document.body.appendChild(cv);
-  var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),F=[],SP=[],raf=0,last=0;
+  var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,1.5),F=[],SP=[],raf=0,last=0;
   var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   /* r radius px, a alpha, v fall speed px/s, par parallax strength, n share of flakes */
   var LAY=[{r:1.3,a:.42,v:14,par:.12,n:.34},{r:2,a:.6,v:30,par:.32,n:.28},{r:3,a:.8,v:56,par:.65,n:.24},
@@ -2493,7 +2512,7 @@ try{
   }
   for(var q=0;q<LAY.length;q++)SP.push(LAY[q].bk?bokeh(LAY[q].r,LAY[q].a):LAY[q].x?crystal(LAY[q].r,LAY[q].a):dot(LAY[q].r,LAY[q].a));
   function seed(){
-    var tot=Math.round(Math.min(120,Math.max(40,W*H/7500))),i,l,k;F=[];
+    var tot=Math.round(Math.min(64,Math.max(28,W*H/12000))),i,l,k;F=[];
     for(l=0;l<LAY.length;l++){
       k=Math.max(2,Math.round(tot*LAY[l].n));
       for(i=0;i<k;i++)F.push({x:Math.random()*W,y:Math.random()*H,l:l,s:.8+Math.random()*.5,ph:Math.random()*6.28,am:6+Math.random()*14,
@@ -2523,6 +2542,7 @@ try{
   }
   function step(ts){
     raf=requestAnimationFrame(step);
+    var vw=document.getElementById("viewer");if(vw&&!vw.hidden){last=0;return}
     if(ts-last<32)return;
     var dt=Math.min(.1,(ts-last)/1000);if(!last)dt=.03;last=ts;
     var gust=Math.sin(ts*.00032)*10+Math.sin(ts*.0011)*5,i,f,L;
@@ -2564,44 +2584,6 @@ if(nm&&!nm.querySelector(".xhatO")){
   v.innerHTML='<path d="M4 20C3 10 11 3 21 4c4 .5 6 3.5 7 8-4-2-6.500 1-6 8z" fill="#e8334a"/><path d="M6 17C8 9 14 5 21 5" fill="none" stroke="#ff8a98" stroke-width="1.500" stroke-linecap="round" opacity=".7"/><rect x="1" y="18" width="26" height="7" rx="3.500" fill="#fff"/><rect x="1" y="18" width="26" height="3" rx="1.500" fill="#dfeaf7"/><circle cx="28" cy="9" r="3.800" fill="#fff"/><circle cx="27" cy="8" r="1.300" fill="#dfeaf7"/>';
   nm.appendChild(v);
 }
-/* Jingle Bells (public-domain melody), synthesized with Web Audio — no audio file needed */
-var F={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
-var M="E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4".split(" ").map(function(t){return[F[t[0]],parseFloat(t.slice(1))]});
-var AC=null,gain=null,timer=0,playing=false,beat=.36,want=true;
-function tone(f,t,d){
-  var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();
-  o.type="triangle";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
-  var g2=AC.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(gain);
-  o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d);
-}
-function bell(t){
-  var b=AC.createBuffer(1,2205,44100),a=b.getChannelData(0),i;for(i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
-  var s=AC.createBufferSource(),h=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;h.type="highpass";h.frequency.value=5000;g.gain.value=.12;
-  s.connect(h);h.connect(g);g.connect(gain);s.start(t);
-}
-function song(){
-  if(!playing)return;
-  var t=AC.currentTime+.1,i,tot=0;
-  for(i=0;i<M.length;i++){tone(M[i][0],t+tot*beat,M[i][1]*beat);tot+=M[i][1]}
-  for(i=0;i<tot;i+=1)bell(t+i*beat);
-  timer=setTimeout(song,(tot*beat+1.2)*1000);
-}
-function setBtn(){b.classList.toggle("on",playing);b.setAttribute("aria-pressed",playing?"true":"false");
-  b.innerHTML=playing?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>'}
-function play(){
-  if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();gain=AC.createGain();gain.gain.value=.22;gain.connect(AC.destination)}
-  if(AC.state==="suspended")AC.resume();
-  if(playing)return;playing=true;setBtn();song();
-}
-function stop(){playing=false;clearTimeout(timer);if(AC&&AC.state==="running")AC.suspend();setBtn()}
-var b=document.createElement("button");b.id="xmMusic";b.type="button";b.setAttribute("aria-label","Christmas music");
-document.body.appendChild(b);setBtn();
-b.addEventListener("click",function(e){e.stopPropagation();if(playing){want=false;stop()}else{want=true;play()}});
-/* browsers need a tap before sound: start on the first touch unless muted */
-function first(){document.removeEventListener("pointerdown",first,true);if(want&&!playing)play()}
-document.addEventListener("pointerdown",first,true);
-document.addEventListener("visibilitychange",function(){if(!AC)return;if(document.hidden)AC.suspend();else if(playing)AC.resume()});
 }catch(e){}})();
 </script>
 <script>
@@ -2619,19 +2601,12 @@ st.addEventListener("animationend",function(){st.classList.remove("go")});
 (function shoot(){if(!document.hidden){st.style.left=(Math.random()*55).toFixed(0)+"%";st.style.top=(5+Math.random()*25).toFixed(0)+"%";st.classList.remove("go");void st.offsetWidth;st.classList.add("go")}setTimeout(shoot,9000+Math.random()*12000)})();
 var COLS=["#ffd45a","#fff","#ff5468","#6ee0a0","#bfe3ff"],lastB=0;
 document.addEventListener("pointerdown",function(e){
-  var now=Date.now();if(now-lastB<140)return;lastB=now;
-  for(var i=0;i<9;i++){var d=document.createElement("span"),a=Math.PI*2*i/9+Math.random()*.5,r=22+Math.random()*26,c=COLS[i%5];
-    d.className="xmB";d.style.cssText="left:"+e.clientX+"px;top:"+e.clientY+"px;background:"+c+";box-shadow:0 0 7px "+c+";--dx:"+(Math.cos(a)*r).toFixed(0)+"px;--dy:"+(Math.sin(a)*r).toFixed(0)+"px";
+  var now=Date.now();if(now-lastB<260)return;lastB=now;if(e.target&&e.target.closest&&e.target.closest("#viewer"))return;
+  for(var i=0;i<6;i++){var d=document.createElement("span"),a=Math.PI*2*i/6+Math.random()*.5,r=22+Math.random()*26,c=COLS[i%5];
+    d.className="xmB";d.style.cssText="left:"+e.clientX+"px;top:"+e.clientY+"px;background:"+c+";--dx:"+(Math.cos(a)*r).toFixed(0)+"px;--dy:"+(Math.sin(a)*r).toFixed(0)+"px";
     d.addEventListener("animationend",function(){this.remove()});document.body.appendChild(d)}
 },{passive:true,capture:true});
 }catch(e){}})();
-</script>
-<script>
-/* move the sound button into the top bar, between balance/avatar and the menu */
-(function(){function mv(){var b=document.getElementById("xmMusic"),m=document.getElementById("menuBtn");
-  if(b&&m&&b.parentNode!==m.parentNode){m.parentNode.insertBefore(b,m);return true}return !!b&&b.parentNode===(m&&m.parentNode)}
-  if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>40)clearInterval(t)},100)}
-  document.addEventListener("DOMContentLoaded",mv);window.addEventListener("load",mv)})();
 </script>
 <script>
 /* keep the page content clear of the glass bars */

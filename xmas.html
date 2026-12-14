@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b17">
+<title>Otaku Nexus · Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://otaku-production-b77d94bc.up.railway.app" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#050b17; --panel:#0c1829; --panel2:#112238; --line:rgba(190,225,255,.12); --line2:rgba(190,225,255,.22);
+  --fg:#eef4ff; --mute:#8fa3bf; --gold:#ffc931; --gold2:#ffe3a0; --ok:#8fd9ae; --bad:#ee8fa8;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-radius:10px}
+
+/* ───── 3D glossy icons ───── */
+.g3{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;flex:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,255,255,.06))}
+
+/* ───── shell ───── */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  background:radial-gradient(120% 50% at 50% -8%,rgba(61,123,232,.22),transparent 65%),radial-gradient(90% 45% at 100% 105%,rgba(240,51,79,.10),transparent 70%),linear-gradient(180deg,#0a1830 0%,#050b17 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px var(--display);color:var(--gold2);letter-spacing:.01em}
+.brand .g3{width:28px;height:28px}
+.bal{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:600 14px var(--mono);font-variant-numeric:tabular-nums}
+.bal .g3{width:22px;height:22px}
+main{flex:1;min-height:0;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 150px;display:none;-webkit-overflow-scrolling:touch}
+.page.on{display:block;animation:pIn .28s ease both}
+@keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{margin:6px 0 2px;font:800 24px/1.15 var(--display);display:flex;align-items:center;gap:10px}
+h1 .g3{width:32px;height:32px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+
+/* banner picture */
+.banner{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);margin:0 0 16px;background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.banner img{display:block;width:100%;height:auto;max-height:210px;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,11,23,.75));pointer-events:none}
+.banner .cap{position:absolute;left:14px;bottom:10px;z-index:1;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);display:flex;gap:8px;align-items:center}
+.banner .cap .g3{width:18px;height:18px}
+
+/* summary strip */
+.strip{display:flex;gap:10px;margin:0 0 14px}
+.chip{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.chip .g3{width:28px;height:28px}
+.chip b{display:block;font:700 16px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.chip small{color:var(--mute);font-size:11px;letter-spacing:.04em}
+
+/* quests */
+.q{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px;margin:0 0 10px;border-radius:18px;background:linear-gradient(180deg,rgba(20,40,63,.85),rgba(10,21,38,.9));border:1px solid var(--line)}
+.q .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 20%,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid var(--line)}
+.q .ic .g3{width:30px;height:30px}
+.q .tx{min-width:0}
+.q .nm{font:600 14px/1.3 var(--body)}
+.q .st{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font:500 11px var(--mono);color:var(--mute)}
+.bar{height:7px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#ffe58a,#ffc931);box-shadow:0 0 10px rgba(255,201,49,.5);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.q.done .bar i{background:linear-gradient(90deg,#a8f5c0,#1f9d55);box-shadow:0 0 10px rgba(80,220,140,.45)}
+.q.claimed{opacity:.55}
+.q .tag{color:var(--ok);font-weight:700}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:16px;font:800 14px var(--body);letter-spacing:.02em;color:#3a2200;background:linear-gradient(180deg,#fff0a8,#ffc931 55%,#e79a12);border:1px solid rgba(255,214,120,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px -6px rgba(255,201,49,.55);transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{filter:grayscale(.8) brightness(.7);box-shadow:none;cursor:default}
+.btn .g3{width:22px;height:22px}
+.btn.ghost{color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line2);box-shadow:none}
+
+/* store */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;flex-direction:column;gap:6px;padding:14px 12px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(20,40,63,.9),rgba(10,21,38,.95));border:1px solid var(--line);text-align:left;min-height:178px;transition:transform .2s,border-color .2s}
+.item:active{transform:scale(.97)}
+.item .big{height:64px;display:grid;place-items:center;margin-bottom:2px}
+.item .big .g3{width:60px;height:60px}
+.item .nm{font:700 14px/1.25 var(--body);text-align:center}
+.item .ds{font-size:11px;color:var(--mute);text-align:center;line-height:1.35}
+.item .pr{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:12px;background:rgba(255,201,49,.10);border:1px solid rgba(255,214,120,.30);font:700 15px var(--mono);color:var(--gold2);font-variant-numeric:tabular-nums}
+.item .pr .g3{width:18px;height:18px}
+.item.out{opacity:.5}
+.item.out .pr{color:var(--mute);background:rgba(255,255,255,.05);border-color:var(--line)}
+.item.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;gap:14px}
+.item.wide .big{height:auto;flex:none}
+.item.wide .nm,.item.wide .ds{text-align:left}
+.item.wide .pr{margin:0 0 0 auto;flex:none}
+
+/* guide */
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px;margin:0 0 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.step .g3{width:34px;height:34px;margin:auto}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--mute);font-size:13px}
+
+/* sheet */
+#sheetBg{position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.7);opacity:0;pointer-events:none;transition:opacity .25s}
+#sheetBg.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#14283f,#0a1526);border:1px solid var(--line2);border-bottom:0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#sheet.on{transform:none}
+#sheet .big{display:grid;place-items:center;margin:2px 0 6px}
+#sheet .big .g3{width:72px;height:72px}
+#sheet h3{margin:0;text-align:center;font:800 19px var(--display)}
+#sheet p{margin:6px 0 14px;text-align:center;color:var(--mute);font-size:13px}
+#sheet .row{display:flex;gap:10px}
+
+#toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);z-index:80;max-width:86%;padding:10px 16px;border-radius:14px;background:rgba(14,28,46,.96);border:1px solid var(--line2);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,201,49,.08);border:1px solid rgba(255,214,120,.25);color:var(--gold2);font-size:12px}
+.skel{height:64px;border-radius:18px;margin:0 0 10px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* ───── dock: glass bar with a snow drift on top, gold indicator ───── */
+nav.dock{--p:0;position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(5,11,23,0),#050b17 45%)}
+nav.dock::before{content:"";position:absolute;left:14px;right:14px;top:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px;background:linear-gradient(180deg,#14283f,#0a1526);border:1px solid rgba(190,225,255,.22);box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09)}
+nav.dock::after{content:"";position:absolute;left:18px;right:18px;top:-4px;height:16px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cfe6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 16 V10 Q10 3 22 8 Q34 2 48 8 Q58 4 70 7 Q84 1 98 8 Q110 3 124 8 Q138 3 150 7 Q156 6 160 9 V16 Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x left top/160px 16px}
+nav.dock .dind{position:absolute;z-index:1;top:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:20px;width:calc((100% - 40px)/3);border-radius:20px;transform:translateX(calc(var(--p)*100%));transition:transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;
+  background:radial-gradient(90% 120% at 50% 0,rgba(255,201,49,.20),rgba(255,201,49,0) 70%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,214,120,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 22px -4px rgba(255,201,49,.35)}
+nav.dock .dind::after{content:"";position:absolute;left:30%;right:30%;bottom:5px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd45a,transparent)}
+nav.dock button{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 4px 10px;color:rgba(190,212,238,.58);font-size:11px;font-weight:700;letter-spacing:.04em;transition:color .25s}
+nav.dock button .g3{width:30px;height:30px;opacity:.6;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+nav.dock button[aria-selected="true"]{color:#fff2cf}
+nav.dock button[aria-selected="true"] .g3{opacity:1;transform:translateY(-2px) scale(1.14);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(255,201,49,.45))}
+nav.dock button:active .g3{transform:scale(.92)}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.page.on{animation:none}.skel{animation:none}nav.dock .dind,.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- gradients + glossy symbol sprite (same style as the main app icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc931"/><stop offset="1" stop-color="#d98a0b"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8"/><stop offset=".5" stop-color="#f0334f"/><stop offset="1" stop-color="#a50f2f"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4ff"/><stop offset=".55" stop-color="#3d7be8"/><stop offset="1" stop-color="#2339a8"/></linearGradient>
+<linearGradient id="gPurp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b8ff"/><stop offset=".55" stop-color="#8b4fe0"/><stop offset="1" stop-color="#4a1f95"/></linearGradient>
+<linearGradient id="gBrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#6b3b1c"/></linearGradient>
+<linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#8d94a3"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8f5c0"/><stop offset="1" stop-color="#1f9d55"/></linearGradient>
+<linearGradient id="gPine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe3a0"/><stop offset=".55" stop-color="#1f9d55"/><stop offset="1" stop-color="#0f5f35"/></linearGradient>
+<linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bfe4ff"/><stop offset="1" stop-color="#5fa8ec"/></linearGradient>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Christmas tree -->
+<symbol id="g3-tree" viewBox="0 0 64 64"><rect x="27" y="48" width="10" height="10" rx="2" fill="url(#gBrown)" stroke="#3d1f0b" stroke-width="2"/><path d="M32 12L15 32h8L11 46h42L41 32h8z" fill="url(#gPine)" stroke="#0a4527" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 12l-10 14M20 38l-5 6" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M32 3l2.600 5.400 5.900.8-4.300 4.100 1 5.800L32 16.300 26.800 19.100l1-5.800-4.300-4.100 5.900-.8z" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.600" stroke-linejoin="round"/><circle cx="25" cy="40" r="3.200" fill="url(#gRed)" stroke="#6c0a22" stroke-width="1.200"/><circle cx="39" cy="36" r="3.200" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.200"/><circle cx="32" cy="27" r="2.800" fill="url(#gBlue)" stroke="#16226e" stroke-width="1.200"/></symbol>
+<!-- Santa hat -->
+<symbol id="g3-hat" viewBox="0 0 64 64"><path d="M10 46C12 24 26 10 44 12c4 1 8 4 9 9-6-2-10 0-12 6-2 6 0 12 3 19z" fill="url(#gRed)" stroke="#6c0a22" stroke-width="2.200" stroke-linejoin="round"/><path d="M18 30c5-9 12-13 20-14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><rect x="6" y="44" width="48" height="14" rx="7" fill="url(#gIce)" stroke="#6f9cc4" stroke-width="2"/><circle cx="53" cy="20" r="7" fill="url(#gIce)" stroke="#6f9cc4" stroke-width="2"/><path d="M13 48h30" stroke="#fff" stroke-opacity=".8" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<!-- Frost Coin (snowflake coin) -->
+<symbol id="g3-frost" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="url(#gIce)" stroke="#3d7be8" stroke-width="2.500"/><circle cx="32" cy="32" r="20.500" fill="none" stroke="#5fa8ec" stroke-width="2" opacity=".8"/><g stroke="#2a62c9" stroke-width="3.400" stroke-linecap="round" fill="none"><path d="M32 17v30M19 24.500l26 15M19 39.500l26-15"/><path d="M28 19.500l4 3.500 4-3.500M28 44.500l4-3.500 4 3.500"/></g><path d="M14 22q18-14 34-6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></symbol>
+<!-- Gift -->
+<symbol id="g3-gift" viewBox="0 0 64 64"><rect x="9" y="28" width="46" height="28" rx="4" fill="url(#gRed)" stroke="#6c0a22" stroke-width="2"/><rect x="6" y="20" width="52" height="11" rx="4" fill="url(#gRed)" stroke="#6c0a22" stroke-width="2"/><rect x="27" y="20" width="10" height="36" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.800"/><path d="M32 20c-4-10-14-12-14-6 0 5 8 6 14 6zM32 20c4-10 14-12 14-6 0 5-8 6-14 6z" fill="url(#gGold)" stroke="#8a5300" stroke-width="2" stroke-linejoin="round"/><path d="M13 33v14" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/></symbol>
+<!-- Star -->
+<symbol id="g3-star" viewBox="0 0 64 64"><path d="M32 5l7.500 16.200 17.500 2.100-13 12.100 3.500 17.400L32 43.700 16.500 52.800 20 35.400 7 23.300l17.500-2.100z" fill="url(#gGold)" stroke="#8a5300" stroke-width="2.400" stroke-linejoin="round"/><path d="M32 12l4.500 10M20 28l8-3" stroke="#fff" stroke-opacity=".6" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
+<!-- Check -->
+<symbol id="g3-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="url(#gGreen)" stroke="#0f6a38" stroke-width="2.200"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22q18-14 32-4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></symbol>
+<!-- Clock -->
+<symbol id="g3-clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="url(#gSilver)" stroke="#5b6270" stroke-width="2"/><circle cx="32" cy="32" r="19" fill="#fffdf6" stroke="#b9a77a" stroke-width="1.500"/><path d="M32 19v13l9 6" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<!-- Book -->
+<symbol id="g3-book" viewBox="0 0 64 64"><path d="M32 16C25 11 14 11 6 14v38c8-3 19-3 26 2z" fill="url(#gBlue)" stroke="#16226e" stroke-width="2"/><path d="M32 16c7-5 18-5 26-2v38c-8-3-19-3-26 2z" fill="url(#gBlue)" stroke="#16226e" stroke-width="2"/><path d="M12 22c6-1 12 0 16 2M12 30c6-1 12 0 16 2M36 24c4-2 10-3 16-2M36 32c4-2 10-3 16-2" stroke="#fff" stroke-opacity=".7" stroke-width="2.400" stroke-linecap="round" fill="none"/></symbol>
+<!-- Nex coin -->
+<symbol id="g3-nex" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="url(#gGold)" stroke="#8a5300" stroke-width="2.500"/><circle cx="32" cy="32" r="20.500" fill="none" stroke="#b86e00" stroke-width="2" opacity=".8"/><path d="M23.500 43V21l17 22V21" fill="none" stroke="#7a4500" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.500 43V21l17 22V21" fill="none" stroke="#fff3bf" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<!-- Coins stack (Nex packs) -->
+<symbol id="g3-coins" viewBox="0 0 64 64"><ellipse cx="24" cy="46" rx="18" ry="8" fill="#a85f00" stroke="#6b3b00" stroke-width="2"/><rect x="6" y="36" width="36" height="10" fill="url(#gGold)"/><ellipse cx="24" cy="36" rx="18" ry="8" fill="url(#gGold)" stroke="#8a5300" stroke-width="2"/><ellipse cx="42" cy="26" rx="16" ry="7" fill="#a85f00" stroke="#6b3b00" stroke-width="2"/><rect x="26" y="17" width="32" height="9" fill="url(#gGold)"/><ellipse cx="42" cy="17" rx="16" ry="7" fill="url(#gGold)" stroke="#8a5300" stroke-width="2"/><path d="M14 34q8-3 16 0" stroke="#fff" stroke-opacity=".6" stroke-width="2.400" stroke-linecap="round" fill="none"/></symbol>
+<!-- Gem (Legendary) -->
+<symbol id="g3-gem" viewBox="0 0 64 64"><path d="M32 56L6 24l8-14h36l8 14z" fill="url(#gGold)" stroke="#8a5300" stroke-width="2" stroke-linejoin="round"/><path d="M6 24h52M14 10l10 14 8 32 8-32 10-14M24 24l8-14 8 14" fill="none" stroke="#fff6cf" stroke-width="1.800" stroke-linejoin="round" opacity=".85"/></symbol>
+<!-- Crown (Mythic) -->
+<symbol id="g3-crown" viewBox="0 0 64 64"><path d="M8 20l14 14 10-20 10 20 14-14-5 32H13z" fill="url(#gRed)" stroke="#6c0a22" stroke-width="2.200" stroke-linejoin="round"/><circle cx="8" cy="20" r="4" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.400"/><circle cx="32" cy="12" r="4" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.400"/><circle cx="56" cy="20" r="4" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.400"/><rect x="13" y="46" width="38" height="7" rx="2" fill="url(#gGold)" stroke="#8a5300" stroke-width="1.600"/></symbol>
+<!-- Bell -->
+<symbol id="g3-bell" viewBox="0 0 64 64"><path d="M32 8c-9 0-15 7-15 17 0 12-5 15-8 20h46c-3-5-8-8-8-20 0-10-6-17-15-17z" fill="url(#gGold)" stroke="#8a5300" stroke-width="2.200" stroke-linejoin="round"/><circle cx="32" cy="52" r="6" fill="url(#gRed)" stroke="#6c0a22" stroke-width="1.800"/><path d="M22 20q4-7 10-8" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<!-- Candy cane -->
+<symbol id="g3-cane" viewBox="0 0 64 64"><path d="M22 58V24a12 12 0 0 1 24 0v4" fill="none" stroke="#a50f2f" stroke-width="13" stroke-linecap="round"/><path d="M22 58V24a12 12 0 0 1 24 0v4" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M22 52v-6M22 40v-6M24 28l-3-4M31 15l4 1M42 17l3 4" stroke="#f0334f" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+<!-- Wreath (shop awning fallback / generic) -->
+<symbol id="g3-lock" viewBox="0 0 64 64"><path d="M20 28V20a12 12 0 0 1 24 0v8" fill="none" stroke="url(#gSilver)" stroke-width="7" stroke-linecap="round"/><rect x="12" y="28" width="40" height="28" rx="7" fill="url(#gGold)" stroke="#8a5300" stroke-width="2.200"/><circle cx="32" cy="41" r="4" fill="#7a4500"/></symbol>
+</defs></svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="top">
+    <div class="brand"><svg class="g3"><use href="#g3-tree"/></svg><span>Christmas</span></div>
+    <div class="bal" title="Frost Coin"><svg class="g3"><use href="#g3-frost"/></svg><span id="bal">0</span></div>
+  </header>
+
+  <main>
+    <!-- Quests -->
+    <section class="page on" id="p0" aria-label="Christmas Quests">
+      <div class="banner"><img src="https://i.ibb.co/60WyWt8v/file-000000000ddc821081e8378d840ac12b.png" alt="" decoding="async" onerror="this.parentNode.style.display='none'"><div class="cap"><svg class="g3"><use href="#g3-star"/></svg>Christmas Event</div></div>
+      <h1><svg class="g3"><use href="#g3-tree"/></svg>Christmas Quests</h1>
+      <p class="sub">Finish quests, claim Frost Coin, spend it in Santa's Store.</p>
+      <div id="demoNote" class="note" hidden>Preview mode: showing sample data because the server did not answer.</div>
+      <div class="strip">
+        <div class="chip"><svg class="g3"><use href="#g3-gift"/></svg><div><b id="readyN">0</b><small>READY TO CLAIM</small></div></div>
+        <div class="chip"><svg class="g3"><use href="#g3-clock"/></svg><div><b id="resetIn">--</b><small>RESETS IN</small></div></div>
+      </div>
+      <div id="qList"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      <button class="btn" id="claimBtn" type="button" disabled><svg class="g3"><use href="#g3-gift"/></svg><span>Claim</span></button>
+    </section>
+
+    <!-- Store -->
+    <section class="page" id="p1" aria-label="Santa's Store">
+      <h1><svg class="g3"><use href="#g3-hat"/></svg>Santa's Store</h1>
+      <p class="sub">Spend your Frost Coin on Nex and special characters.</p>
+      <div class="grid" id="shopGrid"><div class="skel"></div><div class="skel"></div></div>
+    </section>
+
+    <!-- Guide -->
+    <section class="page" id="p2" aria-label="Guide">
+      <h1><svg class="g3"><use href="#g3-book"/></svg>How it works</h1>
+      <p class="sub">Everything about the Christmas event.</p>
+      <div class="step"><svg class="g3"><use href="#g3-tree"/></svg><div><b>Daily quests</b><span>Every day you get a new set of quests. Each finished quest pays the same amount of Frost Coin.</span></div></div>
+      <div class="step"><svg class="g3"><use href="#g3-gift"/></svg><div><b>Claim your reward</b><span>Open the Quests tab and press Claim. You can also use /xquest in the chat.</span></div></div>
+      <div class="step"><svg class="g3"><use href="#g3-hat"/></svg><div><b>Santa's Store</b><span>Trade Frost Coin for Nex packs, a random Legendary or a random Mythic character.</span></div></div>
+      <div class="step"><svg class="g3"><use href="#g3-clock"/></svg><div><b>Daily reset</b><span>Quests reset every day at 00:00 UTC. Unclaimed rewards can still be claimed before the reset.</span></div></div>
+    </section>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="Sections"><span class="dind" aria-hidden="true"></span>
+    <button type="button" data-i="0" aria-selected="true"><svg class="g3"><use href="#g3-tree"/></svg>Quests</button>
+    <button type="button" data-i="1" aria-selected="false"><svg class="g3"><use href="#g3-hat"/></svg>Store</button>
+    <button type="button" data-i="2" aria-selected="false"><svg class="g3"><use href="#g3-book"/></svg>Guide</button>
+  </nav>
+</div>
+
+<div id="sheetBg"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Confirm purchase"></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function tgInitFallback(){            /* if telegram-web-app.js was blocked or slow, Telegram still puts the login data in the URL hash */
+  try{
+    var d=new URLSearchParams((location.hash||"").replace(/^#/,"")).get("tgWebAppData");
+    if(d){try{sessionStorage.setItem("__nx_init",d)}catch(e){} return d}
+    return sessionStorage.getItem("__nx_init")||"";
+  }catch(e){return ""}
+}
+var tg=window.Telegram&&window.Telegram.WebApp, INIT=(tg&&tg.initData)||tgInitFallback();
+try{tg&&tg.ready&&tg.ready(); tg&&tg.expand&&tg.expand()}catch(e){}
+
+/* ───── backend (same host + header as the main app) ───── */
+var RAILWAY="https://otaku-production-b77d94bc.up.railway.app", RHOST=""; try{RHOST=new URL(RAILWAY).hostname}catch(e){}
+var API=(location.hostname===RHOST)?"":RAILWAY;
+function api(path,body){
+  var h={}; if(INIT)h["X-Init-Data"]=INIT; if(body)h["Content-Type"]="application/json";
+  var ctl=new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},15000)});
+  var req=fetch(API+path,{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||"Something went wrong.");e.status=r.status;throw e}return j})});
+  return Promise.race([req,ctl]);
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("en-US")}
+function ic(n,cls){return '<svg class="g3'+(cls?" "+cls:"")+'" aria-hidden="true"><use href="#g3-'+n+'"/></svg>'}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+function haptic(k){try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(k||"light")}catch(e){}}
+
+/* ───── state ───── */
+var S={frost:0,reward:10,resetIn:0,quests:[],shop:[],demo:false,loaded:false,busy:false};
+var ICONS={tree:"tree",gift:"gift",star:"star",bell:"bell",cane:"cane",coins:"coins",gem:"gem",crown:"crown",hat:"hat"};
+var QICON=["tree","bell","cane","star","gift","hat"];
+
+/* Sample data, only used when the server has no /api/xmas endpoints yet (preview). */
+function demoState(){
+  return {frost:120,reward:10,resetIn:5*3600+12*60,
+    quests:[
+      {key:"daily",label:"Collect your daily character",prog:1,target:1,claimed:false},
+      {key:"slot",label:"Spin the slot 3 times",prog:2,target:3,claimed:false},
+      {key:"guess",label:"Win a Who am I game",prog:1,target:1,claimed:true},
+      {key:"msg",label:"Send 25 messages in the group",prog:25,target:25,claimed:false},
+      {key:"scr",label:"Solve 2 Scramble puzzles",prog:0,target:2,claimed:false},
+      {key:"mines",label:"Play a Mines round",prog:0,target:1,claimed:false}],
+    shop:[
+      {key:"nex50",label:"Nex Pack S",desc:"150 Nex",cost:50,icon:"coins",stock:true},
+      {key:"nex100",label:"Nex Pack M",desc:"300 Nex",cost:100,icon:"coins",stock:true},
+      {key:"nex200",label:"Nex Pack L",desc:"600 Nex",cost:200,icon:"coins",stock:true},
+      {key:"legendary",label:"Random Legendary",desc:"A Christmas Legendary character",cost:600,icon:"gem",stock:true,wide:true},
+      {key:"mythic",label:"Random Mythic",desc:"A Christmas Mythic character",cost:600,icon:"crown",stock:true,wide:true}]};
+}
+function apply(r){
+  S.frost=Number(r.frost!=null?r.frost:(r.balance||0)); S.reward=Number(r.reward||10); S.resetIn=Number(r.resetIn||0);
+  S.quests=r.quests||[]; S.shop=r.shop||r.store||[]; S.loaded=true; setBal(); renderQ(); renderShop();
+}
+function setBal(){$("#bal").textContent=fmt(S.frost)}
+function load(){
+  return api("/api/xmas/state").then(function(r){S.demo=false;$("#demoNote").hidden=true;apply(r)})
+    .catch(function(e){
+      if(e&&(e.status===403||e.status===401||!INIT)){
+        toast(e.status===401||!INIT?"Open this page from the bot: /xmas":(e.message||"The Christmas event is not running right now."));
+        S.quests=[];S.shop=[];S.loaded=true;renderQ();renderShop();return}
+      if(e&&e.status&&e.status!==404){toast(e.message||"Something went wrong.");S.quests=[];S.shop=[];S.loaded=true;renderQ();renderShop();return}
+      S.demo=true;$("#demoNote").hidden=false;apply(demoState());
+    });
+}
+
+/* ───── quests ───── */
+function readyCount(){return S.quests.filter(function(q){return !q.claimed&&q.prog>=q.target}).length}
+function renderQ(){
+  var rc=readyCount();
+  $("#readyN").textContent=rc; 
+  $("#qList").innerHTML=S.quests.length?S.quests.map(function(q,i){
+    var done=q.prog>=q.target, pct=Math.min(100,Math.round((Math.min(q.prog,q.target)/Math.max(q.target,1))*100));
+    var st=q.claimed?'<span class="tag">Claimed</span>':(done?'<span class="tag">Ready to claim</span>':Math.min(q.prog,q.target)+" / "+q.target);
+    var icon=done?"check":QICON[i%QICON.length];
+    return '<div class="q'+(done?" done":"")+(q.claimed?" claimed":"")+'"><div class="ic">'+ic(icon)+'</div><div class="tx"><div class="nm">'+esc(q.label)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="st"><span>'+st+'</span><span>+'+S.reward+' ❆</span></div></div></div>';
+  }).join(""):'<div class="note">No quests right now.</div>';
+  var b=$("#claimBtn"); b.disabled=!rc||S.busy;
+  b.querySelector("span").textContent=rc?("Claim "+(rc*S.reward)+" Frost Coin"):"Nothing to claim yet";
+  tick();
+}
+function tick(){
+  var s=Math.max(0,S.resetIn), h=Math.floor(s/3600), m=Math.floor((s%3600)/60);
+  $("#resetIn").textContent=s?(h?h+"h "+m+"m":Math.max(m,1)+"m"):"--";
+}
+setInterval(function(){if(S.resetIn>0){S.resetIn--;if(S.resetIn%30===0)tick()}},1000);
+
+$("#claimBtn").addEventListener("click",function(){
+  if(S.busy||!readyCount())return; S.busy=true; haptic("medium"); renderQ();
+  var done=function(n,gain){
+    S.quests.forEach(function(q){if(!q.claimed&&q.prog>=q.target)q.claimed=true});
+    S.frost+=gain; setBal(); toast("Claimed "+gain+" Frost Coin"); S.busy=false; renderQ();
+  };
+  if(S.demo){done(readyCount(),readyCount()*S.reward);return}
+  api("/api/xmas/claim",{}).then(function(r){
+    if(r&&r.frost!=null){S.frost=Number(r.frost); S.quests.forEach(function(q){if(q.prog>=q.target)q.claimed=true}); setBal(); toast("Claimed "+(r.gain||"")+" Frost Coin"); S.busy=false; renderQ()}
+    else{S.busy=false;load()}
+  }).catch(function(e){S.busy=false;renderQ();toast(e.message||"Something went wrong.")});
+});
+
+/* ───── store ───── */
+function renderShop(){
+  $("#shopGrid").innerHTML=S.shop.length?S.shop.map(function(it,i){
+    var out=it.stock===false, icon=ICONS[it.icon]||"gift";
+    return '<button type="button" class="item'+(it.wide?" wide":"")+(out?" out":"")+'" data-i="'+i+'"><div class="big">'+ic(icon)+'</div><div><div class="nm">'+esc(it.label)+'</div>'+(it.desc?'<div class="ds">'+esc(it.desc)+'</div>':"")+'</div><div class="pr">'+(out?"Sold out":ic("frost")+fmt(it.cost))+'</div></button>';
+  }).join(""):'<div class="note" style="grid-column:1/-1">The store is empty right now.</div>';
+}
+$("#shopGrid").addEventListener("click",function(e){
+  var b=e.target.closest(".item"); if(!b)return; var it=S.shop[Number(b.getAttribute("data-i"))]; if(!it)return;
+  if(it.stock===false)return toast("Sold out");
+  openSheet(it);
+});
+function openSheet(it){
+  var short=S.frost<it.cost, icon=ICONS[it.icon]||"gift";
+  $("#sheet").innerHTML='<div class="big">'+ic(icon)+'</div><h3>'+esc(it.label)+'</h3><p>'+(short?"You need "+fmt(it.cost-S.frost)+" more Frost Coin.":"Spend "+fmt(it.cost)+" Frost Coin on this?")+'</p><div class="row"><button class="btn ghost" type="button" id="shNo">Cancel</button><button class="btn" type="button" id="shYes"'+(short?" disabled":"")+'>'+ic("frost")+'<span>Buy · '+fmt(it.cost)+'</span></button></div>';
+  $("#sheetBg").classList.add("on"); $("#sheet").classList.add("on");
+  $("#shNo").onclick=closeSheet;
+  $("#shYes").onclick=function(){buy(it)};
+}
+function closeSheet(){$("#sheetBg").classList.remove("on");$("#sheet").classList.remove("on")}
+$("#sheetBg").addEventListener("click",closeSheet);
+function buy(it){
+  var y=$("#shYes"); y.disabled=true; haptic("medium");
+  var ok=function(msg,frost){S.frost=frost;setBal();closeSheet();toast(msg||"Purchased");haptic("heavy")};
+  if(S.demo){ok(esc(it.label)+" bought (preview)",S.frost-it.cost);return}
+  api("/api/xmas/buy",{key:it.key}).then(function(r){ok(r.message||"Purchased",r.frost!=null?Number(r.frost):S.frost-it.cost);if(r.shop)S.shop=r.shop;renderShop()})
+    .catch(function(e){y.disabled=false;closeSheet();toast(e.message||"Purchase failed.");load()});
+}
+
+/* ───── tabs ───── */
+function go(i){
+  $$("#dock button").forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false")});
+  $("#dock").style.setProperty("--p",i);
+  $$(".page").forEach(function(p,k){p.classList.toggle("on",k===i)});
+  haptic("light");
+}
+$("#dock").addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b)go(Number(b.getAttribute("data-i")))});
+
+/* ───── light falling snow ───── */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=$("#snow"),x=c.getContext("2d"),W=0,H=0,P=[],N=44;
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.d=d}
+  size(); addEventListener("resize",size);
+  for(var i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,v:Math.random()*.0009+.0004,s:Math.random()*Math.PI*2});
+  (function f(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.75)";
+    P.forEach(function(p){p.y+=p.v*16;p.s+=.01;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
+      x.beginPath();x.arc((p.x+Math.sin(p.s)*.015)*W,p.y*H,p.r*c.d,0,6.283);x.fill()});
+    requestAnimationFrame(f)})();
+})();
+
+load();
+})();
+</script>
+</body>
+</html>

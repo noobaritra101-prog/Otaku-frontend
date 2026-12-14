@@ -1552,7 +1552,15 @@ html.navving #p3 *,html.navving #p3 *::before,html.navving #p3 *::after{animatio
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var tg=window.Telegram&&window.Telegram.WebApp, INIT=(tg&&tg.initData)||"";
+function tgInitFallback(){            /* if telegram-web-app.js was blocked or slow, Telegram still puts the login data in the URL hash */
+  try{
+    var d=new URLSearchParams((location.hash||"").replace(/^#/,"")).get("tgWebAppData");
+    if(d){try{sessionStorage.setItem("__nx_init",d)}catch(e){} return d}
+    return sessionStorage.getItem("__nx_init")||"";
+  }catch(e){return ""}
+}
+var tg=window.Telegram&&window.Telegram.WebApp, INIT=(tg&&tg.initData)||tgInitFallback();
+function initUserId(){try{var u=new URLSearchParams(INIT).get("user");return u?JSON.parse(u).id:null}catch(e){return null}}
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor("#000000");tg.setBackgroundColor&&tg.setBackgroundColor("#000000");tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
 function haptic(kind){try{var h=tg&&tg.HapticFeedback;if(!h)return;if(kind==="ok"||kind==="err"||kind==="warn")h.notificationOccurred({ok:"success",err:"error",warn:"warning"}[kind]);else h.impactOccurred(kind||"light")}catch(e){}}
 var WP=null;
@@ -1743,7 +1751,7 @@ function moreCards(){
   if(!mine.loaded||shown>=list.length)return;
   var end=Math.min(shown+PAGE,list.length); appendRange(shown,end); shown=end;
 }
-var CKEY="nx-col-"+((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||"u"), colSig="";
+var CKEY="nx-col-"+((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||initUserId()||"u"), colSig="";
 function showCached(){
   if(!INIT)return;
   try{var j=localStorage.getItem(CKEY); if(!j)return; var rows=JSON.parse(j); if(!rows||!rows.length)return;
@@ -1751,7 +1759,7 @@ function showCached(){
   }catch(e){}
 }
 function loadMine(){
-  if(!INIT){$("#colSub").textContent="Open from the bot";$("#grid").innerHTML='<div class="empty">Open this app from the bot with /oweb to see your characters.</div>';return Promise.resolve()}
+  if(!INIT){$("#colSub").textContent="Open from the bot";$("#grid").innerHTML='<div class="empty">Open this app from the bot with /oweb to see your characters.<br><a class="btn" href="https://t.me/Otakunx_bot/otakuapp" target="_blank" rel="noopener" style="margin-top:12px;display:inline-block">Open in Telegram</a></div>';return Promise.resolve()}
   return api("/api/mycollection").then(function(r){var sig=JSON.stringify(r.cards); try{localStorage.setItem(CKEY,sig)}catch(e){} if(sig===colSig&&mine.loaded)return; colSig=sig; mine.cards=toCards(r.cards);mine.loaded=true;$("#colSub").textContent="Grouped by anime";buildChips();renderGrid()})
   .catch(function(){$("#colSub").textContent="Could not reach the bot";$("#grid").innerHTML='<div class="empty">Could not load your collection.<br><button class="btn" data-retry type="button" style="margin-top:12px">Try again</button></div>'});
 }

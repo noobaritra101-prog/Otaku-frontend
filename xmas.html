@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://otaku-production-b77d94bc.up.railway.app" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 :root{
   --bg:#050b17; --panel:#0c1829; --panel2:#112238; --line:rgba(190,225,255,.12); --line2:rgba(190,225,255,.22);
@@ -43,12 +44,6 @@ h1{margin:6px 0 2px;font:800 24px/1.15 var(--display);display:flex;align-items:c
 h1 .g3{width:32px;height:32px}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 
-/* banner picture */
-.banner{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);margin:0 0 16px;background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.banner img{display:block;width:100%;height:auto;max-height:210px;object-fit:cover}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,11,23,.75));pointer-events:none}
-.banner .cap{position:absolute;left:14px;bottom:10px;z-index:1;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);display:flex;gap:8px;align-items:center}
-.banner .cap .g3{width:18px;height:18px}
 
 /* summary strip */
 .strip{display:flex;gap:10px;margin:0 0 14px}
@@ -193,7 +188,6 @@ nav.dock button:active .g3{transform:scale(.92)}
   <main>
     <!-- Quests -->
     <section class="page on" id="p0" aria-label="Christmas Quests">
-      <div class="banner"><img src="https://i.ibb.co/60WyWt8v/file-000000000ddc821081e8378d840ac12b.png" alt="" decoding="async" onerror="this.parentNode.style.display='none'"><div class="cap"><svg class="g3"><use href="#g3-star"/></svg>Christmas Event</div></div>
       <h1><svg class="g3"><use href="#g3-tree"/></svg>Christmas Quests</h1>
       <p class="sub">Finish quests, claim Frost Coin, spend it in Santa's Store.</p>
       <div id="demoNote" class="note" hidden>Preview mode: showing sample data because the server did not answer.</div>
@@ -283,8 +277,8 @@ function demoState(){
       {key:"nex50",label:"Nex Pack S",desc:"150 Nex",cost:50,icon:"coins",stock:true},
       {key:"nex100",label:"Nex Pack M",desc:"300 Nex",cost:100,icon:"coins",stock:true},
       {key:"nex200",label:"Nex Pack L",desc:"600 Nex",cost:200,icon:"coins",stock:true},
-      {key:"legendary",label:"Random Legendary",desc:"A Christmas Legendary character",cost:600,icon:"gem",stock:true,wide:true},
-      {key:"mythic",label:"Random Mythic",desc:"A Christmas Mythic character",cost:600,icon:"crown",stock:true,wide:true}]};
+      {key:"legendary",label:"Random Legendary",desc:"A Christmas Legendary character",cost:210,icon:"gem",stock:true,wide:true},
+      {key:"mythic",label:"Random Mythic",desc:"A Christmas Mythic character",cost:400,icon:"crown",stock:true,wide:true}]};
 }
 function apply(r){
   S.frost=Number(r.frost!=null?r.frost:(r.balance||0)); S.reward=Number(r.reward||10); S.resetIn=Number(r.resetIn||0);
@@ -387,7 +381,17 @@ $("#dock").addEventListener("click",function(e){var b=e.target.closest("button[d
     requestAnimationFrame(f)})();
 })();
 
+/* ───── startup ad (Adsgram interstitial, block int-61157): shown once when the app opens, never blocks the app ───── */
+var AD_BLOCK="int-61157";
+function startupAd(tries){
+  try{
+    if(!window.Adsgram){ if((tries||0)<20)setTimeout(function(){startupAd((tries||0)+1)},300); return }
+    window.Adsgram.init({blockId:AD_BLOCK}).show().then(function(){},function(){});
+  }catch(e){}
+}
+
 load();
+startupAd();
 })();
 </script>
 </body>

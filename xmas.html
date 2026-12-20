@@ -7,7 +7,7 @@
 <title>Otaku Nexus · Christmas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://otaku-production-b77d94bc.up.railway.app" crossorigin>
+<link rel="preconnect" href="https://otaku-production-9f385c08.up.railway.app" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script async src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -128,6 +128,10 @@ nav.dock button:active .g3{transform:scale(.92)}
 
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.page.on{animation:none}.skel{animation:none}nav.dock .dind,.bar i{transition:none}}
+
+/* perf pass */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#toast{background:rgba(14,28,46,.98)}
 </style>
 </head>
 <body>
@@ -243,7 +247,7 @@ var tg=window.Telegram&&window.Telegram.WebApp, INIT=(tg&&tg.initData)||tgInitFa
 try{tg&&tg.ready&&tg.ready(); tg&&tg.expand&&tg.expand()}catch(e){}
 
 /* ───── backend (same host + header as the main app) ───── */
-var RAILWAY="https://otaku-production-b77d94bc.up.railway.app", RHOST=""; try{RHOST=new URL(RAILWAY).hostname}catch(e){}
+var RAILWAY="https://otaku-production-9f385c08.up.railway.app", RHOST=""; try{RHOST=new URL(RAILWAY).hostname}catch(e){}
 var API=(location.hostname===RHOST)?"":RAILWAY;
 function api(path,body){
   var h={}; if(INIT)h["X-Init-Data"]=INIT; if(body)h["Content-Type"]="application/json";
@@ -371,8 +375,8 @@ $("#dock").addEventListener("click",function(e){var b=e.target.closest("button[d
 /* ───── light falling snow ───── */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var c=$("#snow"),x=c.getContext("2d"),W=0,H=0,P=[],N=44;
-  function size(){var d=Math.min(window.devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.d=d}
+  var c=$("#snow"),x=c.getContext("2d"),W=0,H=0,P=[],N=28;
+  function size(){var d=1;W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.d=d}
   size(); addEventListener("resize",size);
   for(var i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,v:Math.random()*.0009+.0004,s:Math.random()*Math.PI*2});
   (function f(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.75)";

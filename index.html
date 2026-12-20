@@ -7,7 +7,7 @@
 <title>Otaku Nexus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://otaku-production-b77d94bc.up.railway.app" crossorigin>
+<link rel="preconnect" href="https://otaku-production-9f385c08.up.railway.app" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap"></noscript>
 <link rel="preload" as="image" href="https://i.ibb.co/BKZsr4kn/file-00000000afa88207b6276150e31934cb.png" fetchpriority="high">
@@ -1380,6 +1380,42 @@ html.navving #p3 *,html.navving #p3 *::before,html.navving #p3 *::after{animatio
 .card .cap b{display:block;background:none!important;color:#ffefc4!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .card::after{left:0!important;right:0!important;bottom:0!important;border-radius:0 0 16px 16px}
 .card .cap span{display:block}
+
+/* ═══════════════ PERFORMANCE PASS — same look, far less GPU/CPU work ═══════════════ */
+/* 1. no backdrop blur anywhere (the #1 cause of lag in Telegram WebViews); backgrounds made a bit more opaque instead */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top{background:rgba(7,14,28,.97)}
+.badge{background:rgba(8,10,24,.9)}
+.vtop .count,.round{background:rgba(13,16,36,.9)}
+.skip{background:rgba(20,25,52,.92)}
+.chip{background-color:rgba(12,24,41,.9)}
+#sheetbg{background:rgba(3,5,17,.88)}
+#sheet,#sheet:has(.mn){background:linear-gradient(160deg,#14233b,#0b1426 70%)}
+/* 2. big blurred shapes become soft radial gradients (no blur filter, no blend modes) */
+.gaura i{filter:none!important;background-color:transparent!important;opacity:.4}
+.gaura i:nth-child(1){background:radial-gradient(circle,#6aa3e8,transparent 68%)!important}
+.gaura i:nth-child(2){background:radial-gradient(circle,#b494f0,transparent 68%)!important}
+.gaura i:nth-child(3){background:radial-gradient(circle,#d9688f,transparent 68%)!important;opacity:.28}
+.gcard .gc::after{filter:none!important;background:radial-gradient(circle,var(--g1),transparent 68%)!important;opacity:.3}
+.si-bg i{filter:none!important;mix-blend-mode:normal!important}
+#xmAurora{filter:none!important;animation:none!important;will-change:auto!important}
+:root[data-view="full"] .card .art::before{filter:none!important;background:rgba(0,0,0,.35)!important}
+.rv{filter:none!important;transition:opacity .45s ease var(--d,0s),transform .45s ease var(--d,0s)}
+#vbg{filter:none!important;background-image:none!important;background:radial-gradient(circle at 50% 40%,#1a2340,#050813 75%)!important}
+/* 3. endless decorative animations off (they keep the GPU awake all the time) */
+.gcard::before,.ghero::before,.steps .ico::after,.steps .tx::after,.rgrid .rcell::after,.rgrid .rcell .em,
+.brand .name,.btn.pri,.btn.ok:not(:disabled),.sbonus,.balcard,.brand .mark,.gkanji,.spark,.mm i,.ms i,
+.gcard .go::after,.gcard .gh h3,.gtitle,.earn .eb i,.banner.win,.adcard .hd .ic,.adcard.busy,.adcard [data-adwatch]::after,
+#xmSpark i,#xmMusic.on{animation:none!important}
+#xmSpark{display:none!important}
+.mtrack{animation-duration:90s!important}
+/* 4. string lights: one cheap opacity pulse on the whole strand instead of 40 bulbs each animating transform */
+#xmasLights svg g.b{animation:none!important;opacity:1}
+#xmasLights{animation:xmTw 3s ease-in-out infinite}
+/* 5. skip rendering off-screen work */
+/* 6. hint the compositor only where we really move things */
+#xmasSnow,#xmasLights{will-change:auto}
+@media (max-width:820px){#xmSleigh,#xmStar{display:none!important}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#bfe4ff"/><stop offset="1" stop-color="#6fb4f0"/></linearGradient></defs></svg>
@@ -1580,7 +1616,7 @@ function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");cle
 
 /* ───── backend ───── */
 var LOGO_URL="https://i.ibb.co/dw3NpPMv/IMG-20261120-201446-105.jpg";
-var RAILWAY="https://otaku-production-b77d94bc.up.railway.app";
+var RAILWAY="https://otaku-production-9f385c08.up.railway.app";
 var RAILWAY_HOST=""; try{RAILWAY_HOST=new URL(RAILWAY).hostname}catch(e){}
 var BASES=(location.hostname===RAILWAY_HOST)?[""]:[RAILWAY];
 var API=BASES[0];
@@ -2528,7 +2564,7 @@ var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeou
 try{
   var cv=document.createElement("canvas");cv.id="xmasSnow";cv.setAttribute("aria-hidden","true");
   document.body.appendChild(cv);
-  var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,1.5),F=[],SP=[],raf=0,last=0;
+  var cx=cv.getContext("2d"),W=0,H=0,dpr=1,F=[],SP=[],raf=0,last=0;
   var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   /* r radius px, a alpha, v fall speed px/s, par parallax strength, n share of flakes */
   var LAY=[{r:1.3,a:.42,v:14,par:.12,n:.34},{r:2,a:.6,v:30,par:.32,n:.28},{r:3,a:.8,v:56,par:.65,n:.24},
@@ -2556,7 +2592,7 @@ try{
   }
   for(var q=0;q<LAY.length;q++)SP.push(LAY[q].bk?bokeh(LAY[q].r,LAY[q].a):LAY[q].x?crystal(LAY[q].r,LAY[q].a):dot(LAY[q].r,LAY[q].a));
   function seed(){
-    var tot=Math.round(Math.min(64,Math.max(28,W*H/12000))),i,l,k;F=[];
+    var tot=Math.round(Math.min(30,Math.max(16,W*H/22000))),i,l,k;F=[];
     for(l=0;l<LAY.length;l++){
       k=Math.max(2,Math.round(tot*LAY[l].n));
       for(i=0;i<k;i++)F.push({x:Math.random()*W,y:Math.random()*H,l:l,s:.8+Math.random()*.5,ph:Math.random()*6.28,am:6+Math.random()*14,
@@ -2586,8 +2622,8 @@ try{
   }
   function step(ts){
     raf=requestAnimationFrame(step);
-    var vw=document.getElementById("viewer");if(vw&&!vw.hidden){last=0;return}
-    if(ts-last<32)return;
+    var vw=document.getElementById("viewer"),rv=document.getElementById("reveal"),sh=document.getElementById("sheetbg");if((vw&&!vw.hidden)||rv||(sh&&!sh.hidden)){last=0;return}
+    if(ts-last<40)return;
     var dt=Math.min(.1,(ts-last)/1000);if(!last)dt=.03;last=ts;
     var gust=Math.sin(ts*.00032)*10+Math.sin(ts*.0011)*5,i,f,L;
     cxo+=(tx-cxo)*Math.min(1,dt*3);
@@ -2612,7 +2648,7 @@ try{
 (function(){try{
 var a=document.createElement("div");a.id="xmAurora";a.setAttribute("aria-hidden","true");document.body.appendChild(a);
 var s=document.createElement("div");s.id="xmSpark";s.setAttribute("aria-hidden","true");
-for(var i=0;i<16;i++){var e=document.createElement("i"),sz=8+Math.random()*9;
+for(var i=0;i<0;i++){var e=document.createElement("i"),sz=8+Math.random()*9;
 e.style.cssText="left:"+(Math.random()*96).toFixed(1)+"%;top:"+(6+Math.random()*80).toFixed(1)+"%;width:"+sz.toFixed(0)+"px;height:"+sz.toFixed(0)+"px;animation-delay:-"+(Math.random()*4.2).toFixed(2)+"s;animation-duration:"+(3.2+Math.random()*3).toFixed(1)+"s";
 s.appendChild(e)}
 document.body.appendChild(s);
